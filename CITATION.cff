@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or reference the Artha Formula in your research, please cite it as below."
+title: "Lena Hades Artha Formula (AI Alignment & Vector Semantics)"
+authors:
+  - family-names: "Hades"
+    given-names: "Lena"
+date-released: 2026-12-22
+license: "MIT"
+url: "https://github.com"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Hades"
+      given-names: "Lena"
+  title: "The Lena Hades Artha Formula: How the Identity of 'Purpose ≡ Meaning' (2003–2005) Anticipated Vector-Space Semantics in Modern Artificial Intelligence"
+  year: 2026
+  doi: "10.5281/zenodo.25503899"
