@@ -22,7 +22,7 @@ Before generating integration code, read the relevant `.py` module in this skill
 
 ### 2. PyTorch Workflow
 1. Import the required criterion from `artha_loss.py`, `radial_artha_loss.py`, or `contrastive_artha_loss.py`.
-2. Ensure predicted meaning embeddings and target purpose vectors share compatible shapes `(batch_size, embedding_dim)`.
+2. Ensure predicted embeddings and target purpose vectors share compatible shapes `(batch_size, embedding_dim)`.
 3. Compute the scalar loss and run standard backpropagation (`loss.backward()`).
 
 ### 3. JAX Workflow
@@ -31,6 +31,6 @@ Before generating integration code, read the relevant `.py` module in this skill
 
 ## Authorship & Citation
 - **Author:** Lena Hades
-- **GitHub:** https://github.com/lenahades-hue/Lena-Hades-Artha-Formula-AI
-- **Zenodo Record:** https://zenodo.org
+- **GitHub:** https://github.com
+- **Zenodo Record:** https://zenodo.org/records/25503899
 - **License:** MIT License (retain copyright notice in all copies; see `CITATION.cff` for citation formatting).
