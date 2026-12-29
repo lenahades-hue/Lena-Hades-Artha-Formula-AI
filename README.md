@@ -1,25 +1,23 @@
-# Lena Hades: Artha Formula (AI Alignment & Vector Semantics)
+<h1>Lena Hades: Artha Formula</h1>
+<p>Directional vector-space objective (<strong>ArthaLoss</strong>) operationalizing the philosophical principle <em>Purpose &equiv; Meaning</em> (2003&ndash;2005) for neural alignment.</p>
 
-PyTorch implementation of the **Artha Formula** (*Purpose ≡ Meaning*), formulated by artist and philosopher Lena Hades in her 2003–2005 theoretical treatises, operationalized as a directional vector-space loss function (**ArthaLoss**) for deep learning and Large Language Models (LLMs).
+<h2>Mathematical Formulation</h2>
+<p>For a semantic state vector <strong>x</strong> &isin; &Ropf;<sup>d</sup> and a target intent vector <strong>y</strong> &isin; &Ropf;<sup>d</sup>, alignment error is defined as:</p>
 
-## Mathematical Formulation
+<blockquote>
+  <strong>&Lscr;<sub>Artha</sub>(x, y) = 1 &minus; (x &middot; y) / (&Vert;x&Vert;<sub>2</sub> &Vert;y&Vert;<sub>2</sub> + &epsilon;)</strong>
+</blockquote>
 
-Given a semantic embedding vector \(\mathbf{e} \in \mathbb{R}^d\) and a target objective vector \(\mathbf{g} \in \mathbb{R}^d\), semantic meaning is aligned with purpose via directional cosine divergence:
+<ul>
+  <li><strong>Directional Alignment:</strong> Minimizes angular divergence between semantic states and target goals (&Lscr;<sub>Artha</sub> = 0 when colinear).</li>
+  <li><strong>Scale Invariance:</strong> Normalizes representations onto a unit hypersphere to prevent vector drift.</li>
+</ul>
 
-\[\mathcal{L}_{\text{Artha}}(\mathbf{e}, \mathbf{g}) = 1 - \frac{\mathbf{e} \cdot \mathbf{g}}{\Vert{}\mathbf{e}\Vert{}_2 \Vert{}\mathbf{g}\Vert{}_2 + \epsilon}\]
-
-- **Directional Alignment:** Minimizes angular divergence between semantic representations and target objectives (\(\mathcal{L}_{\text{Artha}} = 0\) when vectors are colinear).
-- **Scale Invariance:** Normalizes vectors onto a unit hypersphere to prevent semantic drift.
-
-## Quick Start (PyTorch)
-
-```python
-import torch
+<h2>Quick Start</h2>
+<pre><code>import torch
 from artha_loss import ArthaLoss
 
-loss_fn = ArthaLoss()
-state_vec = torch.randn(2, 512, requires_grad=True)
-goal_vec = torch.randn(2, 512)
-
-loss = loss_fn(state_vec, goal_vec)
-loss.backward()
+criterion = ArthaLoss()
+meaning_vec = torch.randn(4, 256, requires_grad=True)
+target_vec = torch.randn(4, 256)
+loss = criterion(meaning_vec, target_vec)</code></pre>
