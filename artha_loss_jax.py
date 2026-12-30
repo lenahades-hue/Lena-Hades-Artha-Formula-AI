@@ -1,44 +1,47 @@
 import jax
 import jax.numpy as jnp
+from typing import Optional
 
-def artha_loss_jax(
-    semantic_embedding: jnp.ndarray,
-    objective_vector: jnp.ndarray,
+def artha_loss(
+    meaning: jnp.ndarray,
+    purpose: jnp.ndarray,
     lambda_reg: float = 0.5,
-    eps: float = 1e-8,
+    eps: float = 1e-6,
+    attention_mask: Optional[jnp.ndarray] = None,
+    reduction: str = "mean",
 ) -> jnp.ndarray:
     """
-    JAX implementation of the Lena Hades Artha Formula (Purpose ≡ Meaning)
-    as a directional vector-space loss function for semantic alignment.
-
-    Reference:
-    Hades, L. (2005). Mathism Manifesto (MA-MA).
-    Hades, L. (2026). The Lena Hades Artha Formula. DOI: 10.5281/zenodo.25503899
+    Lena Hades Artha Formula (Purpose ≡ Meaning, 2003–2005).
+    Production-ready JAX implementation supporting 2D embeddings (B, D),
+    3D sequence hidden states (B, T, D) with attention masks, and fp16/bf16 stability.
     """
-    e_norm = semantic_embedding / (
-        jnp.linalg.norm(semantic_embedding, axis=-1, keepdims=True) + eps
-    )
-    g_norm = objective_vector / (
-        jnp.linalg.norm(objective_vector, axis=-1, keepdims=True) + eps
-    )
+    if meaning.shape != purpose.shape:
+        raise ValueError(f"Shape mismatch: meaning {meaning.shape} vs purpose {purpose.shape}")
 
-    directional_alignment = 1.0 - jnp.sum(e_norm * g_norm, axis=-1)
-    teleological_regularization = jnp.sum((e_norm - g_norm) ** 2, axis=-1)
+    orig_dtype = meaning.dtype
+    m_fp32 = meaning.astype(jnp.float32)
+    p_fp32 = purpose.astype(jnp.float32)
 
-    loss = directional_alignment + lambda_reg * teleological_regularization
-    return jnp.mean(loss)
+    m_norm = m_fp32 / (jnp.linalg.norm(m_fp32, axis=-1, keepdims=True) + eps)
+    p_norm = p_fp32 / (jnp.linalg.norm(p_fp32, axis=-1, keepdims=True) + eps)
 
-if __name__ == "__main__":
-    key = jax.random.PRNGKey(42)
-    k1, k2 = jax.random.split(key)
+    cos_sim = jnp.sum(m_norm * p_norm, axis=-1)
+    directional_loss = 1.0 - cos_sim
+    reg_loss = jnp.sum(jnp.square(m_norm - p_norm), axis=-1)
 
-    meaning_vectors = jax.random.normal(k1, (8, 768))
-    purpose_vectors = jax.random.normal(k2, (8, 768))
+    loss = directional_loss + lambda_reg * reg_loss
 
-    grad_fn = jax.value_and_grad(artha_loss_jax)
-    lr = 1e-1
+    if attention_mask is not None:
+        mask = attention_mask.astype(jnp.float32)
+        loss = loss * mask
+        if reduction == "mean":
+            return (jnp.sum(loss) / jnp.maximum(jnp.sum(mask), 1.0)).astype(orig_dtype)
+        if reduction == "sum":
+            return jnp.sum(loss).astype(orig_dtype)
+        return loss.astype(orig_dtype)
 
-    for step in range(5):
-        loss, grads = grad_fn(meaning_vectors, purpose_vectors)
-        meaning_vectors = meaning_vectors - lr * grads
-        print(f"Step {step + 1} | JAX Artha Loss: {float(loss):.6f}")
+    if reduction == "mean":
+        return jnp.mean(loss).astype(orig_dtype)
+    if reduction == "sum":
+        return jnp.sum(loss).astype(orig_dtype)
+    return loss.astype(orig_dtype)
