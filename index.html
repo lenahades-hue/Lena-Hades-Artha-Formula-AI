@@ -19,12 +19,20 @@
 <h1>Lena Hades: Artha Formula</h1>
 <p>A directional vector-space loss function (<strong>ArthaLoss</strong>) operationalizing the philosophical principle <em>Purpose &equiv; Meaning</em>, originally formulated by artist and philosopher Lena Hades in her 2003–2005 theoretical treatises.</p>
 
+<figure style="margin: 24px 0; text-align: center;">
+  <img src="amun_2000.jpg" alt="Lena Hades — Amun (2000), geometric vector projection and Feather of Maat" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid #e1e4e8;">
+  <figcaption style="font-size: 0.85em; color: #57606a; margin-top: 8px;">
+    Lena Hades, <em>Amun</em> (2000) — geometric vector structure with the Feather of Maat and the year 2000 inscribed in ancient Egyptian hieroglyphs (𓆼𓆼).
+  </figcaption>
+</figure>
+
 <h2>Mathematical Formulation</h2>
 <p>Given a semantic state vector <strong>u</strong> &isin; &Ropf;<sup>d</sup> and a target goal vector <strong>v</strong> &isin; &Ropf;<sup>d</sup>, alignment loss is defined as:</p>
 
 <div class="formula-box">
   &Lscr;<sub>Artha</sub>(<strong>u</strong>, <strong>v</strong>) = 1 &minus; (<strong>u</strong> &middot; <strong>v</strong>) / (&Vert;<strong>u</strong>&Vert;<sub>2</sub> &Vert;<strong>v</strong>&Vert;<sub>2</sub> + &epsilon;)
 </div>
+
 
 <ul>
   <li><strong>Directional Alignment:</strong> Minimizes angular divergence between semantic representations and target objectives (&Lscr;<sub>Artha</sub> = 0 when vectors are colinear).</li>
