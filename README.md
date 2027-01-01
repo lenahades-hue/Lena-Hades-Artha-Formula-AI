@@ -2,13 +2,16 @@
   <h1>ArthaLoss v2.0.0 — Semantic Alignment Objective</h1>
   <p><strong>PyTorch &amp; JAX vector-space loss functions operationalizing the Artha Formula (<em>Purpose ≡ Meaning</em>, 2003–2005)</strong></p>
   <p>
-    <a href="https://doi.org">Zenodo Preprint v2 (DOI: 10.5281/zenodo.25503899)</a> ·
+    <a href="https://doi.org/10.5281/zenodo.25503899">Zenodo Preprint v2 (DOI: 10.5281/zenodo.25503899)</a> ·
     <a href="https://lenahades.com">Official Archive</a> ·
     <span>License: MIT</span>
   </p>
 </div>
 
 <hr />
+<blockquote>
+  <strong>Conceptual &amp; Historical Positioning:</strong> This repository does not claim to invent cosine similarity or contrastive objectives in 2026. Rather, it serves as a formal engineering proof of <strong>structural isomorphism</strong>: demonstrating that the <strong>Artha Formula</strong> (<em>Purpose &equiv; Meaning</em>), formulated by Lena Hades in her 2003–2005 philosophical treatises (<em>Manifesto of Theography and Theometry</em> and <em>Mathism Manifesto</em>), anticipated the exact directional vector-space geometry later adopted by modern Large Language Models. The PyTorch and JAX implementations operationalize that pre-transformer axiom in contemporary deep learning pipelines, showing empirical parity with standard contrastive baselines on real-world text.
+</blockquote>
 
 <h2>1. Mathematical Formulation</h2>
 <p>
