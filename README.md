@@ -86,6 +86,10 @@ loss = jit_loss(x, y, lambda_reg=0.5, attention_mask=mask)</code></pre>
   </tbody>
 </table>
 
+<p>
+  <strong>Reproducibility:</strong> Run <code>python benchmark_sts.py</code> (requires <code>torch</code>, <code>transformers</code>, <code>datasets</code>, <code>scipy</code>, <code>tabulate</code>) to reproduce these exact numbers.
+</p>
+
 <h3>Key Findings</h3>
 <ul>
   <li><strong>Competitive Semantic Ranking:</strong> <code>ContrastiveArthaLoss</code> achieves <strong>81.98</strong> Spearman correlation on STS-B test pairs, matching and slightly outperforming standard unidirectional InfoNCE (<strong>81.94</strong>) under identical hyperparameters.</li>
